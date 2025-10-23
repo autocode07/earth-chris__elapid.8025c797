@@ -79,17 +79,6 @@ def pseudoabsence_from_raster(raster_path, count, ignore_mask=False):
 
 
 def pseudoabsence_from_bias_file(raster_path, count, ignore_mask=False):
-    """Creates a semi-random geographic sampling of points weighted towards biased areas.
-
-    Args:
-        raster_path: Str raster bias file path to sample from. Pixel values
-            can be in arbitrary range, but must be odered low -> high probability
-        count: the total number of samples to generate
-        ignore_mask: sample from the full extent of the raster instead of unmasked areas only
-
-    Returns:
-        points: Point geometry geoseries
-    """
     with rio.open(raster_path) as src:
 
         if src.nodata is None or ignore_mask:
@@ -112,6 +101,17 @@ def pseudoabsence_from_bias_file(raster_path, count, ignore_mask=False):
 
         points = xy_to_geoseries(xy[:, 0], xy[:, 1], crs=src.crs)
         return points
+    """Creates a semi-random geographic sampling of points weighted towards biased areas.
+
+    Args:
+        raster_path: Str raster bias file path to sample from. Pixel values
+            can be in arbitrary range, but must be odered low -> high probability
+        count: the total number of samples to generate
+        ignore_mask: sample from the full extent of the raster instead of unmasked areas only
+
+    Returns:
+        points: Point geometry geoseries
+    """
 
 
 def pseudoabsence_from_vector(vector_path, count, overestimate=2):
