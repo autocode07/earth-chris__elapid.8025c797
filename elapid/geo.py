@@ -90,28 +90,6 @@ def pseudoabsence_from_bias_file(raster_path, count, ignore_mask=False):
     Returns:
         points: Point geometry geoseries
     """
-    with rio.open(raster_path) as src:
-
-        if src.nodata is None or ignore_mask:
-            data = src.read(1)
-            rows, cols = np.where(data)
-            values = data.flatten()
-            probabilities = (values - values.min()) / (values - values.min()).sum()
-            samples = np.random.choice(len(rows), size=count, p=probabilities)
-
-        else:
-            data = src.read(1, masked=True)
-            rows, cols = np.where(~data.mask)
-            values = data[rows, cols]
-            probabilities = (values - values.min()) / (values - values.min()).sum()
-            samples = np.random.choice(len(rows), size=count, p=probabilities)
-
-        xy = np.zeros((count, 2))
-        for i, sample in enumerate(samples):
-            xy[i] = src.xy(rows[sample], cols[sample])
-
-        points = xy_to_geoseries(xy[:, 0], xy[:, 1], crs=src.crs)
-        return points
 
 
 def pseudoabsence_from_vector(vector_path, count, overestimate=2):
