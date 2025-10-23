@@ -71,8 +71,6 @@ def pseudoabsence_from_raster(raster_path, count, ignore_mask=False):
             rows, cols = np.where(masked == 255)
             samples = np.random.randint(0, len(rows), count)
             xy = np.zeros((count, 2))
-            for i, sample in enumerate(samples):
-                xy[i] = src.xy(rows[sample], cols[sample])
 
         points = xy_to_geoseries(xy[:, 0], xy[:, 1], crs=src.crs)
         return points
